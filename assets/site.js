@@ -1,4 +1,14 @@
 (function () {
+  // Sticky header separation once scrolled
+  var topBar = document.querySelector('.top');
+  if (topBar) {
+    function syncHeader() {
+      topBar.classList.toggle('scrolled', window.scrollY > 12);
+    }
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+  }
+
   // Mobile menu with state label and Escape key support
   var btn = document.querySelector('.menu'), nav = document.getElementById('nav');
   if (btn && nav) {
